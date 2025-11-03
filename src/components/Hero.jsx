@@ -10,6 +10,10 @@ const Hero = () => {
       element.scrollIntoView({ behavior: 'smooth' })
     }
   }
+  
+  // Disable heavy animations on mobile
+  const isMobile = typeof window !== 'undefined' && window.innerWidth < 768
+  const animationConfig = isMobile ? {} : { initial: { opacity: 0 }, animate: { opacity: 1 } }
 
   return (
     <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden">
@@ -19,9 +23,7 @@ const Hero = () => {
         <div className="flex flex-col lg:flex-row items-center justify-between gap-12">
           {/* Text Content */}
           <motion.div
-            initial={{ opacity: 0, x: -100 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 1 }}
+            {...(isMobile ? {} : { initial: { opacity: 0, x: -100 }, animate: { opacity: 1, x: 0 }, transition: { duration: 1 } })}
             className="flex-1 text-center lg:text-left"
           >
             <motion.div

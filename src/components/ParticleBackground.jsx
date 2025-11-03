@@ -2,6 +2,13 @@ import { useEffect, useRef } from 'react'
 
 const ParticleBackground = () => {
   const canvasRef = useRef(null)
+  
+  // Completely disable on mobile for better performance
+  const isMobile = typeof window !== 'undefined' && window.innerWidth < 768
+  
+  if (isMobile) {
+    return null // Don't render particles on mobile
+  }
 
   useEffect(() => {
     const canvas = canvasRef.current
