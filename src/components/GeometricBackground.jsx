@@ -13,13 +13,17 @@ const AnimatedSphere = () => {
     }
   })
 
+  // Reduce complexity on mobile
+  const isMobile = window.innerWidth < 768
+  const segments = isMobile ? [1, 32, 64] : [1, 64, 128]
+  
   return (
-    <Sphere ref={meshRef} args={[1, 100, 200]} scale={2.5}>
+    <Sphere ref={meshRef} args={segments} scale={2.5}>
       <MeshDistortMaterial
         color="#00f0ff"
         attach="material"
-        distort={0.5}
-        speed={2}
+        distort={0.3}
+        speed={1.5}
         roughness={0.2}
         metalness={0.8}
       />

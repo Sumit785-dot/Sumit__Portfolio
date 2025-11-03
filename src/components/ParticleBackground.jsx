@@ -12,7 +12,9 @@ const ParticleBackground = () => {
     canvas.height = window.innerHeight
 
     const particles = []
-    const particleCount = 100
+    // Reduce particles on mobile for better performance
+    const isMobile = window.innerWidth < 768
+    const particleCount = isMobile ? 30 : 60
 
     class Particle {
       constructor() {
@@ -36,8 +38,8 @@ const ParticleBackground = () => {
 
       draw() {
         ctx.fillStyle = this.color
-        ctx.shadowBlur = 10
-        ctx.shadowColor = this.color
+        // Disable shadows for better performance
+        ctx.shadowBlur = 0
         ctx.beginPath()
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2)
         ctx.fill()
@@ -56,15 +58,16 @@ const ParticleBackground = () => {
         particle.draw()
       })
 
-      // Connect particles
+      // Connect particles (reduced distance for better performance)
+      const maxDistance = isMobile ? 60 : 80
       particles.forEach((a, i) => {
         particles.slice(i + 1).forEach((b) => {
           const dx = a.x - b.x
           const dy = a.y - b.y
           const distance = Math.sqrt(dx * dx + dy * dy)
 
-          if (distance < 100) {
-            ctx.strokeStyle = `rgba(0, 240, 255, ${1 - distance / 100})`
+          if (distance < maxDistance) {
+            ctx.strokeStyle = `rgba(0, 240, 255, ${1 - distance / maxDistance})`
             ctx.lineWidth = 0.5
             ctx.beginPath()
             ctx.moveTo(a.x, a.y)
