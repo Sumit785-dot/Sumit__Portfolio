@@ -14,7 +14,7 @@ const ParticleBackground = () => {
     const particles = []
     // Reduce particles on mobile for better performance
     const isMobile = window.innerWidth < 768
-    const particleCount = isMobile ? 30 : 60
+    const particleCount = isMobile ? 15 : 50
 
     class Particle {
       constructor() {

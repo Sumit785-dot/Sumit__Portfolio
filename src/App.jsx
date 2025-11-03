@@ -17,10 +17,10 @@ function App() {
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
-    // Simulate loading
+    // Quick loading for better UX
     setTimeout(() => {
       setIsLoading(false)
-    }, 2000)
+    }, 500)
   }, [])
 
   if (isLoading) {

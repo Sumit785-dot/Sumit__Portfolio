@@ -32,6 +32,13 @@ const AnimatedSphere = () => {
 }
 
 const GeometricBackground = () => {
+  // Disable 3D on mobile for better performance
+  const isMobile = typeof window !== 'undefined' && window.innerWidth < 768
+  
+  if (isMobile) {
+    return null // Don't render 3D on mobile
+  }
+  
   return (
     <div className="absolute inset-0 z-0">
       <Canvas camera={{ position: [0, 0, 5], fov: 75 }}>
