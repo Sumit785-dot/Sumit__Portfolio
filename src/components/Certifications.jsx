@@ -39,63 +39,31 @@ const Certifications = () => {
           {certifications.map((cert, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, scale: 0, rotate: -180 }}
-              animate={inView ? { opacity: 1, scale: 1, rotate: 0 } : {}}
-              transition={{
-                duration: 0.6,
-                delay: index * 0.1,
-                type: 'spring',
-                stiffness: 200,
-              }}
-              whileHover={{
-                scale: 1.15,
-                rotate: [0, -5, 5, -5, 0],
-                transition: { duration: 0.5 },
-              }}
-              className="glass rounded-2xl p-6 text-center cursor-pointer group relative overflow-hidden"
+              initial={{ opacity: 0, y: 30 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.5, delay: index * 0.08 }}
+              whileHover={{ y: -8 }}
+              className="glass rounded-2xl p-6 text-center transition-transform duration-200"
             >
-              {/* Animated background */}
-              <motion.div
-                className={`absolute inset-0 bg-gradient-to-br ${cert.color} opacity-0 group-hover:opacity-20 transition-opacity`}
-                animate={{
-                  scale: [1, 1.2, 1],
-                }}
-                transition={{
-                  duration: 2,
-                  repeat: Infinity,
-                }}
-              />
+              <motion.span
+                className="text-6xl mb-4 block"
+                whileHover={{ y: -6 }}
+                transition={{ duration: 0.2 }}
+              >
+                {cert.icon}
+              </motion.span>
 
-              <div className="relative z-10">
-                <motion.div
-                  className="text-6xl mb-4"
-                  whileHover={{ scale: 1.3, rotate: 360 }}
-                  transition={{ duration: 0.5 }}
-                >
-                  {cert.icon}
-                </motion.div>
+              <Award className="text-neon-cyan mx-auto mb-3" size={32} />
 
-                <Award className="text-neon-cyan mx-auto mb-3" size={32} />
+              <h3 className="font-orbitron font-bold text-lg mb-2">
+                {cert.name}
+              </h3>
 
-                <h3 className="font-orbitron font-bold text-lg mb-2">
-                  {cert.name}
-                </h3>
+              <div className={`w-full h-1 bg-gradient-to-r ${cert.color} rounded-full mt-3`} />
 
-                <div className={`w-full h-1 bg-gradient-to-r ${cert.color} rounded-full mt-3`} />
-
-                <motion.div
-                  className="mt-3 text-xs font-rajdhani text-neon-cyan opacity-0 group-hover:opacity-100 transition-opacity"
-                  initial={{ y: 10 }}
-                  whileHover={{ y: 0 }}
-                >
-                  Certified
-                </motion.div>
-              </div>
-
-              {/* Glow effect */}
-              <motion.div
-                className={`absolute -inset-1 bg-gradient-to-r ${cert.color} rounded-2xl blur opacity-0 group-hover:opacity-30 transition-opacity -z-10`}
-              />
+              <p className="mt-3 text-xs font-rajdhani text-neon-cyan">
+                Certified
+              </p>
             </motion.div>
           ))}
         </div>

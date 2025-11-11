@@ -14,7 +14,8 @@ const Internships = () => {
     threshold: 0.1,
   })
 
-  const [selectedImage, setSelectedImage] = useState(null)
+  // Image lightbox disabled per request
+  // const [selectedImage, setSelectedImage] = useState(null)
 
   const internships = [
     {
@@ -44,8 +45,7 @@ const Internships = () => {
         <motion.div
           whileHover={{ scale: 1.05 }}
           transition={{ duration: 0.3 }}
-          className="relative w-full h-[500px] glass rounded-xl overflow-hidden group cursor-pointer"
-          onClick={() => photo.url && setSelectedImage(photo)}
+          className="relative w-full h-[500px] glass rounded-xl overflow-hidden group"
         >
           <img 
             src={photo.url || '/images/internships/placeholder.jpg'}
@@ -102,8 +102,7 @@ const Internships = () => {
                 animate={{ opacity: 1, scale: 1 }}
                 whileHover={{ scale: 1.05, y: -5 }}
                 transition={{ duration: 0.3 }}
-                className="relative w-full h-64 glass rounded-xl overflow-hidden group cursor-pointer"
-                onClick={() => photo.url && setSelectedImage(photo)}
+                className="relative w-full h-64 glass rounded-xl overflow-hidden group"
               >
                 {photo.url ? (
                   <img 
@@ -127,21 +126,7 @@ const Internships = () => {
           ))}
         </Swiper>
 
-        {photoCount > 1 && (
-          <>
-            <div className={`swiper-button-prev-intern-${index} absolute -left-2 top-1/2 -translate-y-1/2 z-10 w-10 h-10 bg-gradient-to-r from-neon-cyan to-neon-blue rounded-full flex items-center justify-center cursor-pointer hover:scale-110 transition-transform shadow-lg`}>
-              <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-              </svg>
-            </div>
-            <div className={`swiper-button-next-intern-${index} absolute -right-2 top-1/2 -translate-y-1/2 z-10 w-10 h-10 bg-gradient-to-r from-neon-purple to-neon-pink rounded-full flex items-center justify-center cursor-pointer hover:scale-110 transition-transform shadow-lg`}>
-              <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
-            </div>
-            <div className={`swiper-pagination-intern-${index} flex justify-center gap-2 mt-4`}></div>
-          </>
-        )}
+        {/* Navigation and bullets removed */}
       </div>
     )
   }
@@ -149,14 +134,6 @@ const Internships = () => {
   // Content Component
   const InternshipContent = ({ internship }) => (
     <div className="flex flex-col justify-center h-full">
-      <motion.div
-        whileHover={{ scale: 1.05, rotate: 5 }}
-        transition={{ duration: 0.3 }}
-        className={`bg-gradient-to-br ${internship.color} p-4 rounded-xl inline-block w-fit mb-4`}
-      >
-        <internship.icon size={48} className="text-white" />
-      </motion.div>
-      
       <h3 className="text-3xl md:text-4xl font-orbitron font-bold mb-2 text-transparent bg-clip-text holographic">
         {internship.role}
       </h3>
@@ -271,37 +248,7 @@ const Internships = () => {
         </div>
       </div>
 
-      {/* Image Modal/Lightbox */}
-      {selectedImage && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
-          onClick={() => setSelectedImage(null)}
-        >
-          <button
-            onClick={() => setSelectedImage(null)}
-            className="absolute top-4 right-4 z-50 p-2 bg-gradient-to-r from-neon-cyan to-neon-purple rounded-full hover:scale-110 transition-transform"
-          >
-            <X size={24} className="text-white" />
-          </button>
-          
-          <motion.div
-            initial={{ scale: 0.8 }}
-            animate={{ scale: 1 }}
-            exit={{ scale: 0.8 }}
-            className="relative max-w-5xl max-h-[90vh] w-full"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <img
-              src={selectedImage.url}
-              alt={selectedImage.caption}
-              className="w-full h-full object-contain rounded-xl"
-            />
-          </motion.div>
-        </motion.div>
-      )}
+      {/* Image Modal/Lightbox disabled */}
     </section>
   )
 }

@@ -9,9 +9,7 @@ import Internships from './components/Internships'
 import OfferLetters from './components/OfferLetters'
 import Certifications from './components/Certifications'
 import Contact from './components/Contact'
-import VoiceAssistant from './components/VoiceAssistant'
 import ParticleBackground from './components/ParticleBackground'
-import CodeProtection from './components/CodeProtection'
 
 function App() {
   const [isLoading, setIsLoading] = useState(true)
@@ -36,7 +34,6 @@ function App() {
 
   return (
     <div className="relative bg-black text-white overflow-hidden">
-      <CodeProtection />
       <ParticleBackground />
       <Navigation />
       <Hero />
@@ -48,7 +45,6 @@ function App() {
       <OfferLetters />
       <Certifications />
       <Contact />
-      <VoiceAssistant />
     </div>
   )
 }

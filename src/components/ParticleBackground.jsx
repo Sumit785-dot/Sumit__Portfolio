@@ -19,9 +19,9 @@ const ParticleBackground = () => {
     canvas.height = window.innerHeight
 
     const particles = []
-    // Reduce particles on mobile for better performance
+    // Reduce particles across devices for better performance
     const isMobile = window.innerWidth < 768
-    const particleCount = isMobile ? 15 : 50
+    const particleCount = isMobile ? 12 : 20
 
     class Particle {
       constructor() {
@@ -65,8 +65,8 @@ const ParticleBackground = () => {
         particle.draw()
       })
 
-      // Connect particles (reduced distance for better performance)
-      const maxDistance = isMobile ? 60 : 80
+      // Connect particles (further reduced distance for performance)
+      const maxDistance = isMobile ? 50 : 60
       particles.forEach((a, i) => {
         particles.slice(i + 1).forEach((b) => {
           const dx = a.x - b.x

@@ -14,19 +14,10 @@ const Achievements = () => {
     threshold: 0.1,
   })
 
-  const [selectedImage, setSelectedImage] = useState(null)
+  // Image lightbox disabled per request
+  // const [selectedImage, setSelectedImage] = useState(null)
 
   const achievements = [
-    {
-      title: 'Part of Super-50',
-      description: 'Successfully cleared a rigorous 3-round selection process to be chosen as one of the Super-50 students from SISTec for an exclusive industry collaboration with Kibotix. Round 1 was an intensive coding test featuring 50 challenging questions across multiple programming languages including Python, Java, C, and C++, testing comprehensive programming knowledge and problem-solving speed. Round 2 focused on advanced problem-solving abilities, where candidates had to demonstrate analytical thinking and innovative approaches to complex technical challenges. The final Round 3 was a technical interview that evaluated not just coding skills but also communication, project understanding, and industry readiness. Being selected among the top 50 from hundreds of applicants was a proud moment that opened doors to real-world industry experience and professional growth.',
-      icon: Star,
-      color: 'from-purple-500 to-indigo-600',
-      photos: [
-        { url: '/images/internships/super1.jpeg', caption: 'Super-50 Selection - Round 2: Problem Solving' },
-        { url: '/images/internships/ssuper.jpeg', caption: 'Super-50 Team - Kibotix Industry Project' },
-      ],
-    },
     {
       title: 'Winner - Aadhar Expo 2.0',
       description: 'My first hackathon victory! Secured 1st place at Aadhar Expo 2.0 by developing an innovative technology solution that impressed the judges. This achievement marked the beginning of my competitive coding journey, where I learned the importance of teamwork, quick problem-solving, and presenting ideas effectively. The experience of competing against talented developers and emerging victorious boosted my confidence and motivated me to participate in more hackathons. It was a proud moment that validated my technical skills and creative thinking.',
@@ -51,6 +42,17 @@ const Achievements = () => {
       ],
     },
     {
+      title: 'Smart India Hackathon (SIH)',
+      description: 'Participated in the prestigious Smart India Hackathon (SIH), one of India\'s biggest hackathon initiatives. Competed at the college level, representing our institution in this national-level competition organized by the Government of India. SIH brings together the brightest minds from across the country to solve real-world problems faced by various ministries and organizations. This experience provided invaluable exposure to working on large-scale problem statements, collaborating with diverse teams, and developing innovative solutions under time constraints. Being part of SIH was a significant milestone in my competitive coding journey, enhancing my technical skills and understanding of how technology can drive social impact.',
+      icon: Trophy,
+      color: 'from-green-500 to-emerald-600',
+      photos: [
+        { url: '/images/internships/sih3-1.jpeg', caption: 'SIH 3.0 - Team with Trophy' },
+        { url: '/images/internships/sih3-2.jpeg', caption: 'SIH 3.0 - Outdoor Celebration' },
+        { url: '/images/internships/sih3-3.jpeg', caption: 'SIH 3.0 - Trophy Close-up' },
+      ],
+    },
+    {
       title: 'Adobe India Hackathon - Top 3 Team',
       description: 'Proud to be part of the Top 3 teams in Adobe India Hackathon Round 1! We tackled a challenging real-world problem presented by Adobe, which required deep technical understanding and innovative thinking. Despite the complexity of the problem statement, our team successfully developed a comprehensive solution using our AI PDF Analyzer project. The experience of working on Adobe\'s actual business challenges gave us invaluable industry exposure and taught us how to approach complex problems systematically. This achievement validated our ability to deliver practical solutions to enterprise-level challenges and compete at a national level.',
       icon: Star,
@@ -60,12 +62,13 @@ const Achievements = () => {
       ],
     },
     {
-      title: 'Smart India Hackathon (SIH)',
-      description: 'Participated in the prestigious Smart India Hackathon (SIH), one of India\'s biggest hackathon initiatives. Competed at the college level, representing our institution in this national-level competition organized by the Government of India. SIH brings together the brightest minds from across the country to solve real-world problems faced by various ministries and organizations. This experience provided invaluable exposure to working on large-scale problem statements, collaborating with diverse teams, and developing innovative solutions under time constraints. Being part of SIH was a significant milestone in my competitive coding journey, enhancing my technical skills and understanding of how technology can drive social impact.',
-      icon: Trophy,
-      color: 'from-green-500 to-emerald-600',
+      title: 'Part of Super-50',
+      description: 'Successfully cleared a rigorous 3-round selection process to be chosen as one of the Super-50 students from SISTec for an exclusive industry collaboration with Kibotix. Round 1 was an intensive coding test featuring 50 challenging questions across multiple programming languages including Python, Java, C, and C++, testing comprehensive programming knowledge and problem-solving speed. Round 2 focused on advanced problem-solving abilities, where candidates had to demonstrate analytical thinking and innovative approaches to complex technical challenges. The final Round 3 was a technical interview that evaluated not just coding skills but also communication, project understanding, and industry readiness. Being selected among the top 50 from hundreds of applicants was a proud moment that opened doors to real-world industry experience and professional growth.',
+      
+      color: 'from-purple-500 to-indigo-600',
       photos: [
-        { url: '/images/internships/sih.jpeg', caption: 'Smart India Hackathon - College Level Participation' },
+        { url: '/images/internships/super1.jpeg', caption: 'Super-50 Selection - Round 2: Problem Solving' },
+        { url: '/images/internships/ssuper.jpeg', caption: 'Super-50 Team - Kibotix Industry Project' },
       ],
     },
     {
@@ -93,8 +96,7 @@ const Achievements = () => {
         <motion.div
           whileHover={{ scale: 1.05 }}
           transition={{ duration: 0.3 }}
-          className="relative w-full h-96 glass rounded-xl overflow-hidden group cursor-pointer"
-          onClick={() => photo.url && setSelectedImage(photo)}
+          className="relative w-full h-96 glass rounded-xl overflow-hidden group"
         >
           {photo.url ? (
             <img 
@@ -146,11 +148,7 @@ const Achievements = () => {
             clickable: true,
             dynamicBullets: true,
           }}
-          autoplay={photoCount > 1 ? {
-            delay: 3000,
-            disableOnInteraction: false,
-            pauseOnMouseEnter: true,
-          } : false}
+          autoplay={false}
           loop={photoCount > 3}
           speed={600}
           className="rounded-xl pb-10"
@@ -158,12 +156,11 @@ const Achievements = () => {
           {achievement.photos.map((photo, photoIndex) => (
             <SwiperSlide key={photoIndex}>
               <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
+                initial={{ opacity: 0, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}
-                whileHover={{ scale: 1.05, y: -5 }}
-                transition={{ duration: 0.3 }}
-                className="relative w-full h-64 glass rounded-xl overflow-hidden group cursor-pointer"
-                onClick={() => photo.url && setSelectedImage(photo)}
+                whileHover={{ scale: 1.02, y: -3 }}
+                transition={{ duration: 0.2 }}
+                className="relative w-full h-64 glass rounded-xl overflow-hidden group"
               >
                 {photo.url ? (
                   <img 
@@ -187,21 +184,7 @@ const Achievements = () => {
           ))}
         </Swiper>
 
-        {photoCount > 1 && (
-          <>
-            <div className={`swiper-button-prev-${index} absolute -left-2 top-1/2 -translate-y-1/2 z-10 w-10 h-10 bg-gradient-to-r from-neon-cyan to-neon-blue rounded-full flex items-center justify-center cursor-pointer hover:scale-110 transition-transform shadow-lg`}>
-              <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-              </svg>
-            </div>
-            <div className={`swiper-button-next-${index} absolute -right-2 top-1/2 -translate-y-1/2 z-10 w-10 h-10 bg-gradient-to-r from-neon-purple to-neon-pink rounded-full flex items-center justify-center cursor-pointer hover:scale-110 transition-transform shadow-lg`}>
-              <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
-            </div>
-            <div className={`swiper-pagination-${index} flex justify-center gap-2 mt-4`}></div>
-          </>
-        )}
+        {/* Navigation and bullets removed for a clean image view */}
       </div>
     )
   }
@@ -209,14 +192,6 @@ const Achievements = () => {
   // Content Component
   const AchievementContent = ({ achievement }) => (
     <div className="flex flex-col justify-center h-full">
-      <motion.div
-        whileHover={{ scale: 1.05, rotate: 5 }}
-        transition={{ duration: 0.3 }}
-        className={`bg-gradient-to-br ${achievement.color} p-4 rounded-xl inline-block w-fit mb-4`}
-      >
-        <achievement.icon size={48} className="text-white" />
-      </motion.div>
-      
       <h3 className="text-3xl md:text-4xl font-orbitron font-bold mb-4 text-transparent bg-clip-text holographic">
         {achievement.title}
       </h3>
@@ -288,37 +263,7 @@ const Achievements = () => {
         </div>
       </div>
 
-      {/* Image Modal/Lightbox */}
-      {selectedImage && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
-          onClick={() => setSelectedImage(null)}
-        >
-          <button
-            onClick={() => setSelectedImage(null)}
-            className="absolute top-4 right-4 z-50 p-2 bg-gradient-to-r from-neon-cyan to-neon-purple rounded-full hover:scale-110 transition-transform"
-          >
-            <X size={24} className="text-white" />
-          </button>
-          
-          <motion.div
-            initial={{ scale: 0.8 }}
-            animate={{ scale: 1 }}
-            exit={{ scale: 0.8 }}
-            className="relative max-w-5xl max-h-[90vh] w-full"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <img
-              src={selectedImage.url}
-              alt={selectedImage.caption}
-              className="w-full h-full object-contain rounded-xl"
-            />
-          </motion.div>
-        </motion.div>
-      )}
+      {/* Image Modal/Lightbox disabled */}
     </section>
   )
 }
